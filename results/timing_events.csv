@@ -1,0 +1,19 @@
+time_ns,signal,before,after,expected_before,expected_after,result,interpretation
+20,reset,1,0,1,0,PASS,Normal stimulus applied on falling clock edge
+20,core_output_y,0,1,0,1,PASS,Combinational core responds in zero-delay RTL simulation
+25,registered_output_y,0,1,0,1,PASS,R01 normal input sampled at rising edge
+30,reset,0,1,0,1,PASS,Reset asserted on falling clock edge
+30,core_output_y,1,0,1,0,PASS,Core output forced low by reset
+30,registered_output_y,1,1,1,1,PASS,Registered output holds until next rising edge: reset is synchronous
+35,registered_output_y,1,0,1,0,PASS,R02 reset priority sampled at rising edge
+40,reset,1,0,1,0,PASS,Reset released on falling clock edge
+40,core_output_y,0,1,0,1,PASS,Core output returns high
+45,registered_output_y,0,1,0,1,PASS,R03 output on again at rising edge
+50,enable,1,0,1,0,PASS,Enable deasserted on falling clock edge
+50,core_output_y,1,0,1,0,PASS,Core output forced low by enable
+50,registered_output_y,1,1,1,1,PASS,Registered output holds until next rising edge
+55,registered_output_y,1,0,1,0,PASS,R04 enable-low clear sampled at rising edge
+60,enable,0,1,0,1,PASS,Enable reasserted on falling clock edge
+60,input_a,1,0,1,0,PASS,Input A deasserted on falling clock edge
+60,core_output_y,0,0,0,0,PASS,Core output stays low because input_a is low
+65,registered_output_y,0,0,0,0,PASS,R05 input-low sampled at rising edge; output stays low
